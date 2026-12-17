@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Layout: authentication pages and the application shell
+   ========================================================================== */
+
+/* ---------- Auth pages ---------- */
+.auth-page { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.auth-aside {
+  background: var(--green-900); color: #eef6f0; padding: 3rem; display: flex; flex-direction: column; justify-content: space-between;
+  background-image: radial-gradient(circle at 85% 15%, rgba(255,255,255,.06) 0 120px, transparent 121px),
+                    radial-gradient(circle at 10% 90%, rgba(255,255,255,.05) 0 160px, transparent 161px);
+}
+.auth-aside h2 { color: #fff; font-size: 1.9rem; max-width: 420px; }
+.auth-aside p { color: #cfe3d4; max-width: 440px; }
+.auth-aside ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .8rem; }
+.auth-aside li { display: flex; gap: .7rem; align-items: center; color: #e4f0e7; }
+.auth-aside li .icon { color: #f3d27a; }
+.brand { display: flex; align-items: center; gap: .65rem; font-weight: 700; font-size: 1.1rem; color: inherit; text-decoration: none; }
+.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: #f3d27a; color: var(--green-900); }
+.brand-mark .icon { width: 22px; height: 22px; }
+.brand small { display: block; font-weight: 500; font-size: .75rem; opacity: .8; }
+.auth-main { display: flex; align-items: center; justify-content: center; padding: 2.5rem 1.25rem; }
+.auth-card { width: 100%; max-width: 440px; }
+.auth-card.wide { max-width: 560px; }
+.auth-card h1 { margin-bottom: .25rem; }
+.auth-card .lead { color: var(--muted); margin-bottom: 1.5rem; }
+.auth-card form .field { margin-bottom: 1rem; }
+.auth-switch { margin-top: 1.25rem; text-align: center; color: var(--muted); }
+.password-wrap { position: relative; }
+.password-wrap .input { padding-right: 4.5rem; }
+.password-toggle { position: absolute; right: 4px; top: 4px; bottom: 4px; border: 0; background: transparent; color: var(--green-800); font: inherit; font-weight: 600; font-size: .85rem; padding: 0 .7rem; cursor: pointer; border-radius: 4px; }
+.password-toggle:hover { background: var(--green-100); }
+
+/* ---------- App shell ---------- */
+.app { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--green-900); color: #dcebe0; display: flex; flex-direction: column; padding: 1rem .75rem;
+}
+.sidebar .brand { padding: .4rem .5rem 1.2rem; color: #fff; }
+.nav { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.nav a {
+  display: flex; align-items: center; gap: .75rem; padding: .65rem .8rem; border-radius: 8px;
+  color: #d4e6d9; text-decoration: none; font-weight: 550; font-size: .95rem; min-height: 44px;
+}
+.nav a:hover { background: rgba(255,255,255,.08); color: #fff; }
+.nav a[aria-current="page"] { background: #fff; color: var(--green-900); }
+.nav a[aria-current="page"] .icon { color: var(--green-700); }
+.sidebar-footer { margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.12); }
+.sidebar-footer .btn { width: 100%; justify-content: flex-start; color: #d4e6d9; background: transparent; }
+.sidebar-footer .btn:hover { background: rgba(255,255,255,.08); color: #fff; }
+
+.main { display: flex; flex-direction: column; min-width: 0; }
+.topbar {
+  position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: .75rem;
+  padding: .6rem 1.5rem; min-height: 60px; background: rgba(247, 245, 239, .94); backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar .menu-btn { display: none; }
+.topbar .page-crumb { font-weight: 650; color: var(--muted); font-size: .95rem; }
+.topbar .spacer { flex: 1; }
+.user-chip { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--text); padding: .25rem .5rem; border-radius: 8px; }
+.user-chip:hover { background: var(--green-100); }
+.avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--green-800); color: #fff; font-weight: 700; font-size: .9rem; }
+.user-chip .name { font-weight: 600; font-size: .92rem; line-height: 1.15; }
+.user-chip .role { font-size: .76rem; color: var(--muted); }
+
+.content { padding: 1.5rem; max-width: 1280px; width: 100%; margin: 0 auto; }
+.page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.page-header p { margin: 0; color: var(--muted); }
+.back-link { display: inline-flex; align-items: center; gap: .3rem; font-weight: 600; text-decoration: none; margin-bottom: .5rem; font-size: .92rem; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.grid-3-1 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.25rem; }
+
+.sidebar-backdrop { display: none; }
+.auth-mobile-brand { display: none; }
+
+/* Keep the sidebar colour running the full height of long pages. */
+@media (min-width: 961px) {
+  .app { background: linear-gradient(to right, var(--green-900) var(--sidebar-w), var(--bg) var(--sidebar-w)); }
+}
+
+/* ---------------- Role-based sharing ---------------- */
+.nav-section { padding: .9rem .4rem .4rem; display: grid; gap: .4rem; }
+.nav-section label { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #a9c9b2; }
+.nav-section .input { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); color: #fff; min-height: 40px; }
+.nav-section .input option { color: var(--text); }
+.nav-note { margin: 0; font-size: .85rem; color: #d4e6d9; }
+.nav-divider { height: 1px; background: rgba(255,255,255,.12); margin: .6rem .2rem; }
+.workspace-bar {
+  display: flex; align-items: flex-start; gap: .6rem; margin: 1rem 1.5rem 0; padding: .7rem 1rem;
+  border-radius: 8px; background: var(--info-100); color: var(--info); font-size: .9rem;
+}
+.workspace-bar[hidden] { display: none; }
+.workspace-bar .icon { flex: none; margin-top: .1rem; }
+
+/* The server enforces every permission; the interface also hides actions the role cannot take. */
+body[data-access="officer"] :is([data-add], [data-edit], [data-delete], [data-done], [data-undo], [data-add-season],
+  [data-edit-crop], [data-del-crop], [data-edit-farm], [data-del-farm], button[data-status]:not(.tab), a[href*="new=1"]) { display: none !important; }
+body[data-access="supervisor"] :is([data-delete], [data-del-crop], [data-del-farm], [data-edit-crop], [data-edit-farm],
+  [data-add-season], a[href^="#/farms?new"], a[href^="#/crops?new"]) { display: none !important; }
+body[data-access="supervisor"]:is([data-page="farms"], [data-page="crops"]) :is([data-add], [data-edit]) { display: none !important; }
+body:not([data-access="owner"]) .only-owner, body:not([data-access="officer"]) .only-officer { display: none !important; }

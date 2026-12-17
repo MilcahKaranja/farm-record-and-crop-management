@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Responsive rules and print styles
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .metric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 960px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0; width: min(280px, 84vw); z-index: 40;
+    transform: translateX(-100%); transition: transform .2s ease; box-shadow: var(--shadow-lg);
+  }
+  .app.nav-open .sidebar { transform: translateX(0); }
+  .app.nav-open .sidebar-backdrop { display: block; position: fixed; inset: 0; background: rgba(18,28,22,.45); z-index: 30; border: 0; }
+  .topbar { padding: .5rem 1rem; }
+  .topbar .menu-btn { display: inline-flex; }
+  .content { padding: 1rem; }
+  .grid-2, .grid-3-1 { grid-template-columns: 1fr; }
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-aside { display: none; }
+  .auth-mobile-brand { display: flex; margin-bottom: 1.5rem; color: var(--green-900); }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 15.5px; }
+  h1 { font-size: 1.35rem; }
+  .stat-grid, .stat-grid.cols-3, .stat-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+  .stat { padding: .8rem; }
+  .stat-value { font-size: 1.25rem; }
+  .stat-icon { width: 30px; height: 30px; }
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form-grid { grid-template-columns: 1fr; }
+  .page-header .btn-group, .page-header > .btn { width: 100%; }
+  .page-header .btn-group .btn, .page-header > .btn { flex: 1; }
+  .toolbar .field { max-width: none; flex-basis: 100%; }
+  .workspace-bar { margin: .75rem 1rem 0; }
+  .user-chip .name, .user-chip .role { display: none; }
+  .modal-backdrop { padding: 0; align-items: flex-end; }
+  .modal { border-radius: 14px 14px 0 0; max-height: 94vh; overflow-y: auto; }
+  .form-actions .btn { flex: 1; }
+  .cal-day { min-height: 64px; padding: 2px; }
+  .cal-event { font-size: 0; height: 8px; padding: 0; }
+  .cal-head { font-size: .65rem; padding: .35rem 0; }
+  .hbar-row { grid-template-columns: 1fr auto; }
+  .hbar-row .hbar-track { grid-column: 1 / -1; grid-row: 2; }
+
+  /* Tables become stacked cards on small screens */
+  .table.responsive thead { display: none; }
+  .table.responsive, .table.responsive tbody, .table.responsive tr, .table.responsive td { display: block; width: 100%; }
+  .table.responsive tr { border-bottom: 1px solid var(--border); padding: .6rem .9rem; }
+  .table.responsive td { border: 0; padding: .2rem 0; display: flex; justify-content: space-between; gap: 1rem; text-align: right; }
+  .table.responsive td::before { content: attr(data-label); font-weight: 600; color: var(--muted); font-size: .82rem; text-align: left; }
+  .table.responsive td.num { text-align: right; }
+  .table.responsive td.actions { justify-content: flex-end; padding-top: .4rem; }
+  .table.responsive td.actions::before { content: none; }
+  .table.responsive tfoot { display: block; }
+  .table.responsive tfoot tr { display: flex; justify-content: space-between; }
+  .table.responsive tfoot td { width: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+@media print {
+  body { background: #fff; font-size: 12px; }
+  .sidebar, .topbar, .no-print, .toast-region, .btn, .toolbar, .sidebar-backdrop { display: none !important; }
+  .app { display: block; }
+  .content { padding: 0; max-width: none; }
+  .card { box-shadow: none; border-color: #ccc; break-inside: avoid; }
+  .print-only { display: block !important; }
+  .table th { background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .hbar-fill, .stat.highlight { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+}
+.print-only { display: none; }

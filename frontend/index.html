@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shamba Records · Farm Record &amp; Crop Management</title>
+  <meta name="description" content="Farm Record and Crop Management System">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to main content</a>
+  <div class="app" id="app">
+    <nav class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#/dashboard"><span class="brand-mark" data-icon="logo"></span><span>Shamba Records<small>Farm &amp; Crop Records</small></span></a>
+      <ul class="nav" id="nav"></ul>
+      <div class="sidebar-footer">
+        <button type="button" class="btn" id="logout-btn"><span data-icon="logout"></span> Log out</button>
+      </div>
+    </nav>
+    <button type="button" class="sidebar-backdrop" id="sidebar-backdrop" aria-label="Close menu" tabindex="-1"></button>
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="btn btn-ghost btn-icon menu-btn" id="menu-btn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><span data-icon="menu"></span></button>
+        <span class="page-crumb" id="crumb"></span>
+        <span class="spacer"></span>
+        <a class="user-chip" href="#/profile" id="user-chip" aria-label="My profile"></a>
+      </header>
+      <div class="workspace-bar" id="workspace-bar" role="status" hidden></div>
+      <main class="content" id="content" tabindex="-1"></main>
+    </div>
+  </div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
